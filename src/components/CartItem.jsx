@@ -14,30 +14,50 @@ function CartItem() {
     <div>
       <h1>Shopping Cart</h1>
 
+      {items.length === 0 && <p>Your cart is empty</p>}
+
       {items.map(item => (
-        <div key={item.id}>
+        <div key={item.id} style={{ margin: "15px" }}>
+          
           <h3>{item.name}</h3>
           <p>Price: ${item.price}</p>
           <p>Quantity: {item.quantity}</p>
           <p>Total: ${item.price * item.quantity}</p>
 
-          <button onClick={() => dispatch(updateQuantity({ id: item.id, amount: 1 }))}>
+          {/* Increase Button */}
+          <button
+            onClick={() =>
+              dispatch(updateQuantity({ id: item.id, amount: 1 }))
+            }
+          >
             +
           </button>
 
-          <button onClick={() => dispatch(updateQuantity({ id: item.id, amount: -1 }))}>
+          {/* Decrease Button */}
+          <button
+            onClick={() =>
+              dispatch(updateQuantity({ id: item.id, amount: -1 }))
+            }
+          >
             -
           </button>
 
+          {/* Delete Button */}
           <button onClick={() => dispatch(removeItem(item.id))}>
             Delete
           </button>
         </div>
       ))}
 
+      {/* Total Cart Amount */}
       <h2>Total Cart Amount: ${total}</h2>
 
-      <button onClick={() => alert("Coming Soon")}>Checkout</button>
+      {/* Checkout Button */}
+      <button onClick={() => alert("Coming Soon")}>
+        Checkout
+      </button>
+
+      {/* Continue Shopping Button */}
       <button onClick={() => window.location.reload()}>
         Continue Shopping
       </button>

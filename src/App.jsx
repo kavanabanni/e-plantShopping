@@ -1,18 +1,21 @@
-import ProductList from './components/ProductList';
-import CartItem from './components/CartItem';
 import { useState } from "react";
+import ProductList from "./components/ProductList";
 
 function App() {
-  const [page, setPage] = useState("products");
+  const [showProducts, setShowProducts] = useState(false);
 
   return (
     <div>
-      <nav>
-        <button onClick={() => setPage("products")}>Plants</button>
-        <button onClick={() => setPage("cart")}>Cart</button>
-      </nav>
-
-      {page === "products" ? <ProductList /> : <CartItem />}
+      {!showProducts ? (
+        <div>
+          <h1>Welcome to Paradise Nursery</h1>
+          <button onClick={() => setShowProducts(true)}>
+            Get Started
+          </button>
+        </div>
+      ) : (
+        <ProductList />
+      )}
     </div>
   );
 }
